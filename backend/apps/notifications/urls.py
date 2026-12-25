@@ -1,0 +1,13 @@
+from django.urls import path
+
+from .views import (
+    MarkAllNotificationsReadView,
+    MarkNotificationReadView,
+    MyNotificationsView,
+)
+
+urlpatterns = [
+    path("", MyNotificationsView.as_view(), name="notification-list"),
+    path("<int:pk>/read/", MarkNotificationReadView.as_view(), name="notification-read"),
+    path("read-all/", MarkAllNotificationsReadView.as_view(), name="notification-read-all"),
+]

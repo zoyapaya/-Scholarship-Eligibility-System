@@ -1,0 +1,67 @@
+/* ============================================================
+   Kabul University — Register Page
+   Only register-specific overrides.
+   Shared visual design comes from LoginPage.css.
+   ============================================================ */
+
+/* Wider card for the two-column form */
+.login-card--register {
+  max-width: 540px;
+}
+
+/* Slightly shorter header so the card doesn't get too tall */
+.login-card--register .login-card__visual {
+  height: 150px;
+}
+
+/* Two-column grid for paired fields */
+.reg-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  margin-bottom: 4px;
+}
+
+/* .login-field has its own margin-bottom — reset inside the grid */
+.reg-fields .login-field {
+  margin-bottom: 0;
+}
+
+/* Full-width field spans both columns */
+.reg-fields .login-field--full {
+  grid-column: 1 / -1;
+}
+
+/* Success message variant (green instead of red) */
+.login-error--success {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+  border-inline-start-color: #10b981;
+  animation: none; /* no shake for success */
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 540px) {
+  .reg-fields {
+    grid-template-columns: 1fr;
+  }
+  .login-card--register .login-card__visual {
+    height: 130px;
+  }
+}
+
+@media (max-width: 600px) {
+  .login-card--register {
+    max-width: 100%;
+  }
+}
+
+/* ============================================================
+   RTL
+   ============================================================ */
+[dir="rtl"] .login-error--success {
+  border-inline-start-color: #10b981;
+}
